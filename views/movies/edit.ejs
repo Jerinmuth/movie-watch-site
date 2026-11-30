@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+<main class="container py-5">
+  <h1 class="mb-4">Edit Movie</h1>
+  <div class="panel">
+    <%# The form posts to this movie's own id, so the server knows which one to update %>
+    <form action="/movies/edit/<%= movie._id %>" method="post">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="title" name="title" value="<%= movie.title %>" required>
+      </div>
+      <div class="mb-3">
+        <label for="genre" class="form-label">Genre</label>
+        <input type="text" class="form-control" id="genre" name="genre" value="<%= movie.genre %>">
+      </div>
+      <div class="mb-3">
+        <label for="releaseYear" class="form-label">Release Year</label>
+        <input type="number" class="form-control" id="releaseYear" name="releaseYear" value="<%= movie.releaseYear %>">
+      </div>
+      <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select class="form-select" id="status" name="status">
+          <%# 'selected' keeps the movie's current status chosen in the dropdown %>
+          <option value="Want to Watch" <%= movie.status === 'Want to Watch' ? 'selected' : '' %>>Want to Watch</option>
+          <option value="Watching" <%= movie.status === 'Watching' ? 'selected' : '' %>>Watching</option>
+          <option value="Watched" <%= movie.status === 'Watched' ? 'selected' : '' %>>Watched</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-neon">Save Changes</button>
+      <a href="/movies" class="btn btn-outline-light ms-2">Cancel</a>
+    </form>
+  </div>
+</main>
+<%- include('../partials/footer') %>

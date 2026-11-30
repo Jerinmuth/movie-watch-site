@@ -1,0 +1,32 @@
+<%- include('../partials/header') %>
+<main class="container py-5">
+  <h1 class="mb-4">Add a Movie</h1>
+  <div class="panel">
+    <%# The name="..." of each input must match the schema field names exactly %>
+    <form action="/movies/add" method="post">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" class="form-control" id="title" name="title" placeholder="e.g. Spirited Away" required>
+      </div>
+      <div class="mb-3">
+        <label for="genre" class="form-label">Genre</label>
+        <input type="text" class="form-control" id="genre" name="genre" placeholder="e.g. Animation">
+      </div>
+      <div class="mb-3">
+        <label for="releaseYear" class="form-label">Release Year</label>
+        <input type="number" class="form-control" id="releaseYear" name="releaseYear" placeholder="e.g. 2001">
+      </div>
+      <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select class="form-select" id="status" name="status">
+          <option value="Want to Watch">Want to Watch</option>
+          <option value="Watching">Watching</option>
+          <option value="Watched">Watched</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-neon">Save Movie</button>
+      <a href="/movies" class="btn btn-outline-light ms-2">Cancel</a>
+    </form>
+  </div>
+</main>
+<%- include('../partials/footer') %>

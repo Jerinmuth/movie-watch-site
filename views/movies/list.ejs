@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<main class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>The Queue</h1>
+    <a href="/movies/add" class="btn btn-neon">+ Add a Movie</a>
+  </div>
+
+  <div class="panel">
+    <% if (MovieList.length === 0) { %>
+      <p class="mb-0">No movies yet. Add your first one!</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-hover table-neon align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Title</th><th>Genre</th><th>Year</th><th>Status</th><th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <%# Loop once per movie in the list %>
+            <% for (let i = 0; i < MovieList.length; i++) { %>
+              <tr>
+                <td><%= MovieList[i].title %></td>
+                <td><%= MovieList[i].genre %></td>
+                <td><%= MovieList[i].releaseYear %></td>
+                <td><span class="badge badge-status"><%= MovieList[i].status %></span></td>
+                <td class="text-end">
+                  <a href="/movies/edit/<%= MovieList[i]._id %>" class="btn btn-sm btn-neon">Edit</a>
+                  <%# onclick shows a confirm popup; returning false cancels the delete %>
+                  <a href="/movies/delete/<%= MovieList[i]._id %>" class="btn btn-sm btn-outline-danger"
+                     onclick="return confirm('Are you sure you want to delete this movie?');">Delete</a>
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,8 +1,94 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+/*public/stylesheets/style.css */
+/*Dark blue and black theme with neon blue glow */
+:root {
+  --bg: #05070f;        /* page background (almost black) */
+  --panel: #0b1226;     /* navbar, cards, footer */
+  --deep: #0a1a4a;      /* deep blue for the page glow */
+  --neon: #00b3ff;      /* neon blue accent */
+  --electric: #2f6bff;  /* electric blue accent */
+  --text: #e6f1ff;      /* soft white text */
 }
 
-a {
-  color: #00B7FF;
+body {
+  background: radial-gradient(circle at top, var(--deep), var(--bg) 60%) fixed;
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, .navbar-brand {
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  text-shadow: 0 0 10px var(--neon);
+}
+
+/* Navigation bar */
+.navbar-neon {
+  background: var(--panel);
+  border-bottom: 1px solid var(--neon);
+  box-shadow: 0 0 18px rgba(0, 179, 255, 0.4);
+}
+.navbar-neon .nav-link { color: var(--text); }
+.navbar-neon .nav-link:hover,
+.navbar-neon .nav-link.active { color: var(--neon); text-shadow: 0 0 8px var(--neon); }
+
+/* Home page hero */
+.hero { padding: 6rem 1rem; }
+.hero .lead { max-width: 640px; margin: 1rem auto 2rem; }
+
+/* Glowing card that holds tables and forms */
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(0, 179, 255, 0.35);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 0 22px rgba(47, 107, 255, 0.25);
+}
+
+/* Neon button */
+.btn-neon {
+  background: transparent;
+  border: 1px solid var(--neon);
+  color: var(--neon);
+}
+.btn-neon:hover {
+  background: var(--neon);
+  color: var(--bg);
+  box-shadow: 0 0 16px var(--neon);
+}
+
+/* Table */
+.table-neon {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: rgba(0, 179, 255, 0.25);
+  --bs-table-hover-bg: rgba(0, 179, 255, 0.08);
+  --bs-table-hover-color: var(--text);
+}
+.table-neon thead th { color: var(--neon); }
+
+.badge-status {
+  background: var(--deep);
+  border: 1px solid var(--electric);
+  color: var(--neon);
+}
+
+/* Form inputs */
+.form-control, .form-select {
+  background: #060b1c;
+  color: var(--text);
+  border: 1px solid rgba(0, 179, 255, 0.4);
+}
+.form-control:focus, .form-select:focus {
+  background: #060b1c;
+  color: var(--text);
+  border-color: var(--neon);
+  box-shadow: 0 0 10px var(--neon);
+}
+.form-control::placeholder { color: #6f86b3; }
+
+/* Footer */
+.footer-neon {
+  background: var(--panel);
+  border-top: 1px solid var(--neon);
+  color: #9db4de;
 }
